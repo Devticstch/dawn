@@ -55,6 +55,7 @@
         "product_addon": {
           "type": "product_addon",
           "settings": {
+            "product": "3d-screen-protector",
             "button_label": "Add",
             "bundle_label": "with this case"
           }
