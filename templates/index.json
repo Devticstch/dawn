@@ -15,7 +15,7 @@
         "slide_pcxHQh": {
           "type": "slide",
           "settings": {
-            "image": "shopify://shop_images/Hero_Image.jpg",
+            "image": "shopify://shop_images/Hero_Image.webp",
             "mobile_image": "shopify://shop_images/Hero_Section_Mobile_Version.jpg",
             "mobile_focus": "center",
             "heading": "",
