@@ -103,7 +103,7 @@
           "settings": {
             "heading": "Shop by Style",
             "link": "",
-            "links": "Slim Cases | /collections/all/slim-cases\nClear Cases | /collections/all/clear-cases\nStylish Cases | /collections/all/stylish-cases\nWallet Cases | /collections/wallet-cases",
+            "links": "Slim Cases | /collections/slim-cases\nClear Cases | /collections/clear-cases\nStylish Cases | /collections/stylish-cases\nWallet Cases | /collections/wallet-cases",
             "product_limit": 9,
             "sale_percent": 0,
             "show_view_all": false
