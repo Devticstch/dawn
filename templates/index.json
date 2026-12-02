@@ -100,11 +100,11 @@
         "category_16": {
           "type": "category",
           "settings": {
-            "collection": "stylish-cases",
-            "image": "{{ block.settings.collection.image }}",
+            "collection": "cute-cases",
+            "image": "shopify://shop_images/56.webp",
             "label": "Stylish Cases",
             "group": "phone_case",
-            "link": "/collections/all/stylish-cases"
+            "link": "/collections/stylish-cases"
           }
         },
         "category_17": {
