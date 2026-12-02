@@ -100,7 +100,7 @@
         "category_16": {
           "type": "category",
           "settings": {
-            "collection": "cute-cases",
+            "collection": "stylish-cases",
             "image": "{{ block.settings.collection.image }}",
             "label": "Stylish Cases",
             "group": "phone_case",
