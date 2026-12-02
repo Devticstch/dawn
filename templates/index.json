@@ -104,7 +104,7 @@
             "image": "{{ block.settings.collection.image }}",
             "label": "Stylish Cases",
             "group": "phone_case",
-            "link": "/collections/stylish-cases"
+            "link": "/collections/all/stylish-cases"
           }
         },
         "category_17": {
