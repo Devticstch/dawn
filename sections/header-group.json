@@ -75,7 +75,7 @@
           "type": "menu_card",
           "settings": {
             "title": "iPhone",
-            "link": "/collections/all/iphone",
+            "link": "/collections/iphone",
             "theme_image": "menu-iphone.png"
           }
         },
