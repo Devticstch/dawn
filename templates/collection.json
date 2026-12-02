@@ -50,15 +50,16 @@
           "type": "category",
           "settings": {
             "label": "Stylish Cases",
+            "image": "shopify://shop_images/56.webp",
             "theme_image": "",
-            "link": "shopify://collections/stylish-cases"
+            "link": "shopify://collections/cute-cases"
           }
         },
         "category_standard_cases": {
           "type": "category",
           "settings": {
             "label": "Standard Cases",
-            "image": "{{ collection.image }}",
+            "image": "shopify://shop_images/burgundy-silicone-case-1.webp",
             "theme_image": "",
             "link": "shopify://collections/standard-cases"
           }
