@@ -171,7 +171,7 @@
           "settings": {
             "heading": "iPhone",
             "link": "/collections/all/iphone",
-            "links": "iPhone 18 Pro Max | /collections/all/iphone-18-pro-max\niPhone 18 Pro | /collections/all/iphone-18-pro\niPhone 17 Pro Max | /collections/all/iphone-17-pro-max\niPhone 17 Pro | /collections/all/iphone-17-pro\niPhone 16 Pro Max | /collections/all/iphone-16-pro-max",
+            "links": "iPhone 18 Pro Max | /collections/iphone-18-pro-max\niPhone 18 Pro | /collections/iphone-18-pro\niPhone 17 Pro Max | /collections/iphone-17-pro-max\niPhone 17 Pro | /collections/iphone-17-pro\niPhone 16 Pro Max | /collections/iphone-16-pro-max",
             "product_limit": 5,
             "sale_percent": 0,
             "show_view_all": true
