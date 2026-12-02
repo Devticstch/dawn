@@ -52,6 +52,14 @@
             "show_gift_card_recipient": true
           }
         },
+        "link_card_mYcj7k": {
+          "type": "link_card",
+          "settings": {
+            "heading": "You May Also Love This",
+            "button_label": "",
+            "button_link": ""
+          }
+        },
         "product_addon": {
           "type": "product_addon",
           "settings": {
@@ -96,6 +104,7 @@
         "variant_picker",
         "quantity_selector",
         "buy_buttons",
+        "link_card_mYcj7k",
         "product_addon",
         "description",
         "delivery_returns",
