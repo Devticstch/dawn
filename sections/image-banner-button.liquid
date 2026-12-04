@@ -1,14 +1,15 @@
 {%- comment -%}
   Image banner with button: a CSS purple glow, the two-line heading, the foreground image (products on a log), a copy
   of the heading in front of the image, and the button pill over the log. A pinned, scroll-driven sequence: the banner
-  sits in a track as tall as itself plus the "Pinned scroll length" and sticks, vertically centred, while the track
-  scrolls past (native sticky; scrolling is never blocked or snapped). The custom element below sets --x (-1 to 1,
-  the lines' slide) and --f (0 to 1, the front copy's opacity):
+  sits in a track as tall as itself plus the "Reveal scroll length" and "Exit scroll length" and sticks, vertically
+  centred, while the track scrolls past (native sticky; scrolling is never blocked or snapped). The custom element
+  below sets --x (-1 to 1, the lines' slide) and --f (0 to 1, the reveal):
   1. before the pin, as the banner rises to its pinned spot: the lines slide in from opposite sides (ease out), --f 0
-  2. first half of the pin: the lines hold centred and the front copy fades in over the products
-  3. second half: --f 1, the lines carry on the same way out the far side (ease in)
+  2. pinned, the reveal length: the lines hold centred, the front copy fades in over the products and both copies
+     turn from the gradient to white (color-mix; browsers without it keep the gradient)
+  3. pinned, the exit length: --f 1, the lines carry on the same way out the far side (ease in)
   Scrolling up plays it backwards. Without JavaScript or with reduced motion there is no pin and the heading sits
-  centred in front (--x 0, --f 1). Transforms and opacity only; everything is scoped to this section's id.
+  centred in front, in white (--x 0, --f 1). Transforms and opacity only; everything is scoped to this section's id.
 
   Measured from the reference's last frame, at Space Grotesk 700 (cap height 0.703em; with line-height 0.9 a
   line's cap top is 0.093em and its baseline 0.796em below the line top):
@@ -21,6 +22,9 @@
   if s.button_label != blank and s.button_link != blank
     assign show_button = true
   endif
+  # The pin is the reveal plus the exit; the script needs the reveal's share of it
+  assign pin_length = s.reveal_length | plus: s.exit_length
+  assign reveal_share = s.reveal_length | times: 1.0 | divided_by: pin_length
 -%}
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -44,7 +48,7 @@
   }
 
   #shopify-section-{{ section.id }} .ibb-track.is-pinned .ibb-track__spacer {
-    height: {{ s.pin_length }}vh;
+    height: {{ pin_length }}vh;
   }
 
   /* Sticky with its centre at the viewport centre: top = 50vh - half the banner's height (4:3 on mobile) */
@@ -123,6 +127,18 @@
     will-change: transform;
   }
 
+  /* While the heading reveals, every gradient stop turns white with --f (solid white at 1) */
+  @supports (color: color-mix(in srgb, #000, #fff 50%)) {
+    #shopify-section-{{ section.id }} .ibb__line {
+      background-image: linear-gradient(
+        180deg,
+        color-mix(in srgb, {{ s.text_top }}, #fff calc(var(--f) * 100%)) 8%,
+        color-mix(in srgb, {{ s.text_mid }}, #fff calc(var(--f) * 100%)) 50%,
+        color-mix(in srgb, {{ s.text_bottom }}, #fff calc(var(--f) * 100%)) 100%
+      );
+    }
+  }
+
   /* The line boxes span the section, so 100% of their own width takes the text fully out of it. --x: -1 = line 1
      off-screen left (line 2 right), 0 = centred, 1 = line 1 off-screen right (line 2 left) */
   #shopify-section-{{ section.id }} .ibb__line--1 {
@@ -183,7 +199,7 @@
       <span class="ibb__line ibb__line--2">{{ s.line_2 | escape }}</span>
     {%- endif -%}
   {%- endcapture -%}
-  <image-banner-button class="ibb-track">
+  <image-banner-button class="ibb-track" data-reveal="{{ reveal_share }}">
     <div class="ibb">
       <h2 class="ibb__heading">{{ lines }}</h2>
       {%- if s.image != blank -%}
@@ -226,6 +242,8 @@
           this.banner = this.querySelector('.ibb');
           this.spacer = this.querySelector('.ibb-track__spacer');
           if (!this.banner || !this.spacer) return;
+          // The reveal's share of the pin (the rest is the exit), from the two length settings
+          const reveal = clamp(parseFloat(this.dataset.reveal) || 0.5);
           this.classList.add('is-pinned');
           this.frame = 0;
           this.update = () => {
@@ -240,14 +258,14 @@
               x = -Math.pow(1 - clamp((viewport - top) / (viewport - pinTop)), 3);
             } else {
               const q = clamp((pinTop - top) / Math.max(this.spacer.offsetHeight, 1));
-              if (q < 0.5) {
-                // 2. pinned, first half: hold, front copy fades in (smoothstep)
-                const k = q / 0.5;
+              if (q < reveal) {
+                // 2. pinned, reveal: hold, front copy fades in and turns white (smoothstep)
+                const k = q / reveal;
                 f = k * k * (3 - 2 * k);
               } else {
-                // 3. pinned, second half: out the far side, eased in
+                // 3. pinned, exit: out the far side, eased in
                 f = 1;
-                x = Math.pow((q - 0.5) / 0.5, 3);
+                x = Math.pow((q - reveal) / (1 - reveal), 3);
               }
             }
             this.style.setProperty('--x', x.toFixed(4));
@@ -312,14 +330,25 @@
     { "type": "color", "id": "text_bottom", "label": "Bottom", "default": "#6A21AD" },
     {
       "type": "range",
-      "id": "pin_length",
-      "label": "Pinned scroll length",
-      "info": "How far the page scrolls while the banner stays pinned",
-      "min": 100,
-      "max": 300,
-      "step": 25,
+      "id": "reveal_length",
+      "label": "Reveal scroll length",
+      "info": "Pinned scroll while the heading comes in front of the products and turns white",
+      "min": 10,
+      "max": 100,
+      "step": 5,
       "unit": "vh",
-      "default": 200
+      "default": 50
+    },
+    {
+      "type": "range",
+      "id": "exit_length",
+      "label": "Exit scroll length",
+      "info": "Pinned scroll while the heading lines leave the banner",
+      "min": 50,
+      "max": 200,
+      "step": 10,
+      "unit": "vh",
+      "default": 100
     },
     { "type": "header", "content": "Spacing" },
     { "type": "range", "id": "padding_top", "label": "Top padding", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 0 },
