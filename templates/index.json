@@ -358,9 +358,9 @@
     "image_banner_cases": {
       "type": "image-banner-button",
       "settings": {
-        "image": "shopify://shop_images/Website_Background_Image_2.webp",
+        "image": "shopify://shop_images/HEADING.webp",
         "theme_image": "banner-ribbed-cases.jpg",
-        "text": "Premium Covers at Affordable Price",
+        "text": "",
         "button_label": "Shop All",
         "button_link": "/collections/all",
         "accent_color": "#8825e4",
