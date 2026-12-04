@@ -383,40 +383,6 @@ document.addEventListener('click', (event) => {
   window.addEventListener('resize', schedule);
 })();
 
-// Image banner background (reference: Futurer featured product, DESIGN-SYSTEM.md 7.1). The image is fixed to the
-// viewport (CSS); while the banner crosses the screen it also drifts from 200px down to 200px up, set directly by the
-// scroll position, so it moves steadily with the scroll in both directions: no easing that falls behind a fast
-// scroll and then snaps back. The drift stays where the viewport-sized image fills the banner's visible part (always
-// true for a banner shorter than the window). Reduced motion keeps the still, fixed image.
-(() => {
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-  const RANGE = 200;
-  let frame = 0;
-
-  const update = () => {
-    frame = 0;
-    const viewport = window.innerHeight;
-    document.querySelectorAll('.image-button__media').forEach((media) => {
-      const rect = media.getBoundingClientRect();
-      const progress = Math.min(Math.max((viewport - rect.top) / (viewport + rect.height), 0), 1);
-      const min = Math.min(rect.bottom, viewport) - viewport;
-      const max = Math.max(rect.top, 0);
-      const drift = Math.min(Math.max(RANGE - 2 * RANGE * progress, min), max);
-      media.style.setProperty('--drift', `${drift.toFixed(2)}px`);
-    });
-  };
-
-  const schedule = () => {
-    if (!frame) frame = requestAnimationFrame(update);
-  };
-
-  schedule();
-  window.addEventListener('scroll', schedule, { passive: true });
-  window.addEventListener('resize', schedule);
-  document.addEventListener('shopify:section:load', schedule);
-})();
-
 // About page FAQ and the product page "Key Features" accordion: animates each <details> answer open and closed
 // (height and fade) instead of the native jump.
 // A click mid-animation reverses from the current height. .is-open drives the icon and colours straight away; the

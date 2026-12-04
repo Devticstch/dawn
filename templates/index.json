@@ -359,8 +359,6 @@
       "type": "image-banner-button",
       "settings": {
         "image": "shopify://shop_images/BG_image.webp",
-        "theme_image": "banner-ribbed-cases.jpg",
-        "text": "",
         "button_label": "Shop All",
         "button_link": "/collections/all",
         "accent_color": "#8825e4",
