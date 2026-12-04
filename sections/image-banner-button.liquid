@@ -166,7 +166,7 @@
 
   #shopify-section-{{ section.id }} .ibb .feature-showcase__button {
     top: auto;
-    bottom: 8%;
+    bottom: {{ s.button_bottom }}%;
     z-index: 4;
     transform: translateX(-50%);
     --fs-accent: {{ s.accent_color }};
@@ -320,6 +320,17 @@
     { "type": "text", "id": "button_label", "label": "Button label", "default": "Shop now" },
     { "type": "url", "id": "button_link", "label": "Button link" },
     { "type": "color", "id": "accent_color", "label": "Button color", "default": "#8825E4" },
+    {
+      "type": "range",
+      "id": "button_bottom",
+      "label": "Button distance from bottom",
+      "info": "Percentage of the banner's height, on all screen sizes",
+      "min": 4,
+      "max": 30,
+      "step": 1,
+      "unit": "%",
+      "default": 16
+    },
     { "type": "header", "content": "Background" },
     { "type": "color", "id": "bg_dark", "label": "Top and edges", "default": "#000000" },
     { "type": "color", "id": "bg_glow", "label": "Glow behind the products", "default": "#8825E4" },
