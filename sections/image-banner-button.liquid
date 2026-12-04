@@ -1,9 +1,14 @@
 {%- comment -%}
-  Image banner with button: a CSS purple glow, the two-line heading, then the foreground image (products on a log)
-  in front, with the button pill over the log. As the section scrolls past, the heading lines slide in from opposite
-  sides, hold in the centre, then carry on the same way out the other side (the custom element below sets --x, -1 to
-  1; transform only), and back again on scroll up. Without JavaScript or with reduced motion the heading stays in
-  its centred place. Everything is scoped to this section's id.
+  Image banner with button: a CSS purple glow, the two-line heading, the foreground image (products on a log), a copy
+  of the heading in front of the image, and the button pill over the log. A pinned, scroll-driven sequence: the banner
+  sits in a track as tall as itself plus the "Pinned scroll length" and sticks, vertically centred, while the track
+  scrolls past (native sticky; scrolling is never blocked or snapped). The custom element below sets --x (-1 to 1,
+  the lines' slide) and --f (0 to 1, the front copy's opacity):
+  1. before the pin, as the banner rises to its pinned spot: the lines slide in from opposite sides (ease out), --f 0
+  2. first half of the pin: the lines hold centred and the front copy fades in over the products
+  3. second half: --f 1, the lines carry on the same way out the far side (ease in)
+  Scrolling up plays it backwards. Without JavaScript or with reduced motion there is no pin and the heading sits
+  centred in front (--x 0, --f 1). Transforms and opacity only; everything is scoped to this section's id.
 
   Measured from the reference's last frame, at Space Grotesk 700 (cap height 0.703em; with line-height 0.9 a
   line's cap top is 0.093em and its baseline 0.796em below the line top):
@@ -23,9 +28,41 @@
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
 
 <style>
+  /* The track: the banner plus the pin length (the spacer, only while pinned). Its width is the banner's, so the
+     banner's sticky top can be worked out in its units */
+  #shopify-section-{{ section.id }} .ibb-track {
+    --x: 0;
+    --f: 1;
+    display: block;
+    container-type: inline-size;
+  }
+
+  /* display: block over Dawn's div:empty { display: none } */
+  #shopify-section-{{ section.id }} .ibb-track__spacer {
+    display: block;
+    height: 0;
+  }
+
+  #shopify-section-{{ section.id }} .ibb-track.is-pinned .ibb-track__spacer {
+    height: {{ s.pin_length }}vh;
+  }
+
+  /* Sticky with its centre at the viewport centre: top = 50vh - half the banner's height (4:3 on mobile) */
+  #shopify-section-{{ section.id }} .ibb-track.is-pinned .ibb {
+    position: sticky;
+    top: calc(50vh - 37.5vw);
+    top: calc(50vh - 37.5cqw);
+  }
+
+  @media screen and (min-width: 750px) {
+    #shopify-section-{{ section.id }} .ibb-track.is-pinned .ibb {
+      top: calc(50vh - 1257 / 2560 * 50vw);
+      top: calc(50vh - 1257 / 2560 * 50cqw);
+    }
+  }
+
   #shopify-section-{{ section.id }} .ibb {
     --u: 1vw;
-    --x: 0;
     position: relative;
     display: block;
     container-type: inline-size;
@@ -68,6 +105,12 @@
     pointer-events: none;
   }
 
+  /* The copy in front of the products: same lines and motion, faded in by --f */
+  #shopify-section-{{ section.id }} .ibb__heading--front {
+    z-index: 3;
+    opacity: var(--f);
+  }
+
   #shopify-section-{{ section.id }} .ibb__line {
     position: absolute;
     right: 0;
@@ -108,7 +151,7 @@
   #shopify-section-{{ section.id }} .ibb .feature-showcase__button {
     top: auto;
     bottom: 8%;
-    z-index: 3;
+    z-index: 4;
     transform: translateX(-50%);
     --fs-accent: {{ s.accent_color }};
   }
@@ -132,59 +175,83 @@
   class="cs-section"
   style="--cs-pad-top: {{ s.padding_top }}px; --cs-pad-bottom: {{ s.padding_bottom }}px;"
 >
-  <image-banner-button class="ibb">
-    <h2 class="ibb__heading">
-      {%- if s.line_1 != blank -%}
-        <span class="ibb__line ibb__line--1">{{ s.line_1 | escape }}</span>
-      {%- endif -%}
-      {%- if s.line_2 != blank -%}
-        <span class="ibb__line ibb__line--2">{{ s.line_2 | escape }}</span>
-      {%- endif -%}
-    </h2>
-    {%- if s.image != blank -%}
-      {{
-        s.image
-        | image_url: width: 2560
-        | image_tag:
-          class: 'ibb__image',
-          loading: 'lazy',
-          widths: '750, 1100, 1500, 1920, 2560',
-          sizes: '(max-width: 749px) 153vw, 100vw',
-          alt: s.image.alt
-      }}
+  {%- capture lines -%}
+    {%- if s.line_1 != blank -%}
+      <span class="ibb__line ibb__line--1">{{ s.line_1 | escape }}</span>
     {%- endif -%}
-    {%- if show_button -%}
-      <a href="{{ s.button_link }}" class="feature-showcase__button">
-        {{- s.button_label | escape -}}
-      </a>
+    {%- if s.line_2 != blank -%}
+      <span class="ibb__line ibb__line--2">{{ s.line_2 | escape }}</span>
     {%- endif -%}
+  {%- endcapture -%}
+  <image-banner-button class="ibb-track">
+    <div class="ibb">
+      <h2 class="ibb__heading">{{ lines }}</h2>
+      {%- if s.image != blank -%}
+        {{
+          s.image
+          | image_url: width: 2560
+          | image_tag:
+            class: 'ibb__image',
+            loading: 'lazy',
+            widths: '750, 1100, 1500, 1920, 2560',
+            sizes: '(max-width: 749px) 153vw, 100vw',
+            alt: s.image.alt
+        }}
+      {%- endif -%}
+      {%- if lines != blank -%}
+        <div class="ibb__heading ibb__heading--front" aria-hidden="true">{{ lines }}</div>
+      {%- endif -%}
+      {%- if show_button -%}
+        <a href="{{ s.button_link }}" class="feature-showcase__button">
+          {{- s.button_label | escape -}}
+        </a>
+      {%- endif -%}
+    </div>
+    <div class="ibb-track__spacer"></div>
   </image-banner-button>
 </div>
 
 <script>
-  // Scroll-linked heading over the section's whole pass: p = 0 when its top enters the bottom of the viewport, 1 when
-  // its bottom leaves the top (p = 0.5: section centre at viewport centre). Up to HOLD[0] the lines slide in (ease
-  // out), between HOLD[0] and HOLD[1] they hold in the centre, after HOLD[1] they carry on out the far side (ease in).
-  // Each instance has its own observer and listener; the listener only runs while the section is near the viewport.
-  // The theme editor re-renders the section, which reconnects the element.
+  // The pinned sequence (see the comment at the top). The element is the track; the banner pins while the track's top
+  // runs from the banner's pinned spot (viewport centre minus half the banner) up by the spacer's height. Each
+  // instance has its own observer and listener; the listener only runs while the track is near the viewport. The
+  // theme editor re-renders the section, which reconnects the element.
   if (!customElements.get('image-banner-button')) {
-    // Inside the block, so a second copy of the section on one page doesn't redeclare it
-    const HOLD = [0.4, 0.6];
+    const clamp = (v) => Math.min(Math.max(v, 0), 1);
     customElements.define(
       'image-banner-button',
       class extends HTMLElement {
         connectedCallback() {
           if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+          this.banner = this.querySelector('.ibb');
+          this.spacer = this.querySelector('.ibb-track__spacer');
+          if (!this.banner || !this.spacer) return;
+          this.classList.add('is-pinned');
           this.frame = 0;
           this.update = () => {
             this.frame = 0;
-            const rect = this.getBoundingClientRect();
             const viewport = window.innerHeight;
-            const p = Math.min(Math.max((viewport - rect.top) / (viewport + rect.height), 0), 1);
+            const top = this.getBoundingClientRect().top;
+            const pinTop = viewport / 2 - this.banner.offsetHeight / 2;
             let x = 0;
-            if (p < HOLD[0]) x = -Math.pow(1 - p / HOLD[0], 3);
-            else if (p > HOLD[1]) x = Math.pow((p - HOLD[1]) / (1 - HOLD[1]), 3);
+            let f = 0;
+            if (top > pinTop) {
+              // 1. rising to the pin: in from the sides, eased out
+              x = -Math.pow(1 - clamp((viewport - top) / (viewport - pinTop)), 3);
+            } else {
+              const q = clamp((pinTop - top) / Math.max(this.spacer.offsetHeight, 1));
+              if (q < 0.5) {
+                // 2. pinned, first half: hold, front copy fades in (smoothstep)
+                const k = q / 0.5;
+                f = k * k * (3 - 2 * k);
+              } else {
+                // 3. pinned, second half: out the far side, eased in
+                f = 1;
+                x = Math.pow((q - 0.5) / 0.5, 3);
+              }
+            }
             this.style.setProperty('--x', x.toFixed(4));
+            this.style.setProperty('--f', f.toFixed(4));
           };
           this.schedule = () => {
             if (!this.frame) this.frame = requestAnimationFrame(this.update);
@@ -243,6 +310,17 @@
     { "type": "color", "id": "text_top", "label": "Top", "default": "#FFFFFF" },
     { "type": "color", "id": "text_mid", "label": "Middle", "default": "#DAD7FF" },
     { "type": "color", "id": "text_bottom", "label": "Bottom", "default": "#6A21AD" },
+    {
+      "type": "range",
+      "id": "pin_length",
+      "label": "Pinned scroll length",
+      "info": "How far the page scrolls while the banner stays pinned",
+      "min": 100,
+      "max": 300,
+      "step": 25,
+      "unit": "vh",
+      "default": 200
+    },
     { "type": "header", "content": "Spacing" },
     { "type": "range", "id": "padding_top", "label": "Top padding", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 0 },
     { "type": "range", "id": "padding_bottom", "label": "Bottom padding", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 0 }
