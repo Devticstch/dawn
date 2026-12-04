@@ -39,7 +39,11 @@
             {%- endif -%}
           </div>
           {%- if panel_image != blank -%}
-            <div class="category-panel__feature-image">
+            {%- comment -%} The box shows the photo's top 66%, where the products are (custom-sections.css) {%- endcomment -%}
+            <div
+              class="category-panel__feature-image"
+              style="aspect-ratio: {{ panel_image.width }} / {{ panel_image.height | times: 0.66 | round }};"
+            >
               {{
                 panel_image
                 | image_url: width: 900

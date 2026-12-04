@@ -307,7 +307,6 @@ main[data-template='product'] .ymal .cs-container {
 .category-panel {
   --cp-pad-top: 2.4rem;
   --cp-pad-right: 3.2rem;
-  --cp-feature-h: 21.3rem;
   position: relative;
   min-width: 0;
   padding: var(--cp-pad-top) var(--cp-pad-right) 2.4rem 3.2rem;
@@ -323,7 +322,6 @@ main[data-template='product'] .ymal .cs-container {
   grid-template-columns: auto minmax(0, 1fr);
   column-gap: 1.2rem;
   align-items: start;
-  min-height: var(--cp-feature-h);
 }
 
 .category-panel__intro {
@@ -350,22 +348,23 @@ main[data-template='product'] .ymal .cs-container {
 }
 
 /* Product photos on white: multiply melts the white into the panel grey, the mask fades the bottom edge.
-   Still flush with the panel's top and right edges (negative margins cancel the padding); the box ends where
-   the category row starts, so the image never runs into the labels. */
+   Flush with the panel's top and right edges (negative margins cancel the padding). The box shows only the top
+   of the portrait photo, where the products are: its aspect ratio (set in category-strip.liquid from the photo's
+   size) ends just under them, and the photo fills its width (cover, from the top right). The category row
+   follows right under the box. */
 .category-panel__feature-image {
-  height: calc(var(--cp-pad-top) + var(--cp-feature-h));
   margin: calc(-1 * var(--cp-pad-top)) calc(-1 * var(--cp-pad-right)) 0 0;
   mix-blend-mode: multiply;
   pointer-events: none;
-  -webkit-mask-image: linear-gradient(to bottom, #000 62%, transparent 92%);
-  mask-image: linear-gradient(to bottom, #000 62%, transparent 92%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 88%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 88%, transparent 100%);
 }
 
 .category-panel__feature-image img {
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: contain;
+  object-fit: cover;
   object-position: right top;
 }
 
@@ -426,10 +425,6 @@ a.category-panel__category-link:hover {
 }
 
 @media screen and (min-width: 750px) {
-  .category-panel {
-    --cp-feature-h: 20rem;
-  }
-
   .category-panel__heading {
     font-size: 2.4rem;
   }
@@ -446,23 +441,8 @@ a.category-panel__category-link:hover {
   }
 }
 
-/* Small screens, compact: the photo keeps its own proportions instead of a fixed 213px area (which left an empty
-   band under it), the categories follow right under it, two rows with 48px thumbnails */
+/* Small screens, compact: two rows with 48px thumbnails */
 @media screen and (max-width: 749px) {
-  .category-panel__feature {
-    min-height: 0;
-  }
-
-  .category-panel__feature-image,
-  .category-panel__feature-image img {
-    height: auto;
-  }
-
-  /* Wide phones: never taller than the former fixed area */
-  .category-panel__feature-image img {
-    max-height: calc(var(--cp-pad-top) + var(--cp-feature-h));
-  }
-
   .category-panel__category-link {
     gap: 0.6rem;
     padding-block: 0.8rem 1.2rem;
@@ -485,7 +465,6 @@ a.category-panel__category-link:hover {
   .category-panel {
     --cp-pad-top: 3.4rem;
     --cp-pad-right: 4.5rem;
-    --cp-feature-h: 24.3rem;
     padding: var(--cp-pad-top) var(--cp-pad-right) 4.2rem 4.8rem;
   }
 
@@ -494,10 +473,10 @@ a.category-panel__category-link:hover {
   }
 }
 
-/* Tablets and small laptops: both photos the same size, a fixed share of the panel rather than whatever width the
-   heading leaves (a long heading wraps instead of shrinking its photo), and the photo area only as tall as the photo,
-   so no empty band above the categories. Both panels share the row lines (subgrid), so the category rows stay level */
-@media screen and (min-width: 750px) and (max-width: 1279px) {
+/* Two panels side by side: both photos the same size, a share of the panel rather than whatever width the heading
+   leaves (a long heading wraps instead of shrinking its photo). Both panels share the row lines (subgrid), so the
+   category rows stay level */
+@media screen and (min-width: 750px) {
   .category-panel {
     display: grid;
     grid-row: span 2;
@@ -507,16 +486,14 @@ a.category-panel__category-link:hover {
 
   .category-panel__feature {
     grid-template-columns: minmax(0, 1fr) 48%;
-    min-height: 0;
   }
+}
 
-  .category-panel__feature-image,
-  .category-panel__feature-image img {
-    height: auto;
-  }
-
-  .category-panel__feature-image img {
-    max-height: calc(var(--cp-pad-top) + var(--cp-feature-h));
+/* Laptops and up: a 333px photo box (28.8rem column plus the right padding it bleeds into), 1.5x the former size of
+   the products, or half the panel where that is less */
+@media screen and (min-width: 1280px) {
+  .category-panel__feature {
+    grid-template-columns: minmax(0, 1fr) min(28.8rem, 50%);
   }
 }
 
