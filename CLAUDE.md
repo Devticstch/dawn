@@ -7,6 +7,7 @@ prompt never needs to repeat them; a prompt that does not mention a rule has not
 
 - Before starting a task, read `updated-development-sop.md` in the repository root and follow it together with these instructions. If it is missing, report that instead of inventing its contents.
 - The Git repository is the `dawn/` theme directory. Confirm the repository root with Git before running Git commands; do not assume the parent workspace folder is a repository.
+- Work directly on `main`: commits go to `main` and pushes go to `main`. Never create a new branch unless the current prompt explicitly asks for one. Pushing `main` updates the live theme through the GitHub integration, so the commit, push and live-theme rules below still apply.
 - Follow Shopify theme architecture and platform conventions for Liquid, section schemas, JSON templates, section groups, snippets, assets, and theme settings.
 - Before changing a section, trace how it is rendered and identify the actual source files and settings that control it. Do not assume the file name alone proves it is the active implementation.
 - For theme changes, use a development/unpublished theme to validate Shopify schema and rendering before any production release. Check the exact CLI/admin errors when sync fails; do not guess at the cause.
