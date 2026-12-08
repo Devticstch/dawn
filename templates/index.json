@@ -295,7 +295,7 @@
       "settings": {
         "title": "BLESSED FRIDAY SALE",
         "collection": "all",
-        "products_to_show": 8,
+        "products_to_show": 6,
         "show_swatches": true,
         "heading_font": "instrument_sans_n6",
         "card_background": "#f6f6f6",
@@ -359,9 +359,20 @@
       "type": "image-banner-button",
       "settings": {
         "image": "shopify://shop_images/BG_image.webp",
+        "line_1": "PREMIUM",
+        "line_2": "CASES AT AFFORDABLE PRICE",
         "button_label": "Shop All",
         "button_link": "/collections/all",
         "accent_color": "#8825e4",
+        "button_bottom": 16,
+        "bg_dark": "#000000",
+        "bg_glow": "#8825e4",
+        "bg_mid": "#521b86",
+        "text_top": "#ffffff",
+        "text_mid": "#dad7ff",
+        "text_bottom": "#6a21ad",
+        "reveal_length": 50,
+        "exit_length": 100,
         "padding_top": 0,
         "padding_bottom": 0
       }
