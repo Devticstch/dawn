@@ -58,7 +58,7 @@
         "slide_2"
       ],
       "settings": {
-        "auto_rotate": false,
+        "auto_rotate": true,
         "change_slides_speed": 15,
         "overlay_opacity": 40,
         "accessibility_info": "Featured collections",
