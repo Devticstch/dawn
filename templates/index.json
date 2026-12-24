@@ -15,7 +15,6 @@
         "slide_pcxHQh": {
           "type": "slide",
           "settings": {
-            "video": "shopify://files/videos/Tech2C_Rhinestone_Hero_v2_1080p_web.mp4",
             "mobile_focus": "center",
             "heading": "",
             "subheading": "",
@@ -41,9 +40,9 @@
         "slide_2": {
           "type": "slide",
           "settings": {
-            "image": "shopify://shop_images/Prada_case_hero_Image.webp",
+            "image": "shopify://shop_images/Hero_Section_Aura_Case_Image.webp",
             "mobile_focus": "center",
-            "heading": "Rhinestone Luxe",
+            "heading": "AURA Magnetic",
             "subheading": "Add a little sparkle to your style with rhinestone phone cases",
             "text_position": "left",
             "button_label": "Start Exploring",
