@@ -650,10 +650,10 @@
     "sale_popup": {
       "type": "sale-popup",
       "settings": {
-        "heading": "BLESSED FRIDAY SALE",
-        "text": "Up to 50% OFF on stylish phone cases",
+        "heading": "NEW YEAR SALE",
+        "text": "FLAT 50% OFF on Every Cases",
         "text_2": "Plus EXTRA 5% OFF on online payments",
-        "small_text": "Sale runs from 27/11 to 5/12.",
+        "small_text": "Sale runs Dec 25 – Jan 5",
         "button_label": "Shop the Sale",
         "button_link": "shopify://collections/blessed-friday",
         "delay": 3
