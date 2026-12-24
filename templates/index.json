@@ -15,7 +15,7 @@
         "slide_pcxHQh": {
           "type": "slide",
           "settings": {
-            "video": "shopify://files/videos/Tech2C_Rhinestone_Hero_1080p_web.mp4",
+            "video": "shopify://files/videos/Tech2C_Rhinestone_Hero_v2_1080p_web.mp4",
             "image": "shopify://shop_images/Hero_Image.webp",
             "mobile_image": "shopify://shop_images/Hero_Section_Mobile_Version.jpg",
             "mobile_focus": "center",
@@ -43,7 +43,6 @@
         "slide_2": {
           "type": "slide",
           "settings": {
-            "video": "shopify://files/videos/Tech2C_Rhinestone_Hero_v2_1080p_web.mp4",
             "image": "shopify://shop_images/Prada_case_hero_Image.webp",
             "mobile_focus": "center",
             "heading": "Rhinestone Luxe",
