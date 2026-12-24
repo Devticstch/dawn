@@ -15,12 +15,13 @@
         "slide_pcxHQh": {
           "type": "slide",
           "settings": {
+            "image": "shopify://shop_images/Tech2C_New_Year_Sale_Desktop_no_text.webp",
             "mobile_focus": "center",
-            "heading": "",
-            "subheading": "",
-            "text_position": "right",
-            "button_label": "",
-            "link": "",
+            "heading": "New Year Sale",
+            "subheading": "Flat 50% off on every phone case",
+            "text_position": "left",
+            "button_label": "Shop the sale",
+            "link": "shopify://collections/blessed-friday",
             "button_position": "left"
           }
         },
