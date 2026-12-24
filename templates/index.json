@@ -16,6 +16,7 @@
           "type": "slide",
           "settings": {
             "image": "shopify://shop_images/Tech2C_New_Year_Sale_Desktop_no_text.webp",
+            "mobile_image": "shopify://shop_images/Tech2C_New_Year_Sale_Phone_no_text.webp",
             "mobile_focus": "center",
             "heading": "New Year Sale",
             "subheading": "Flat 50% off on every phone case",
