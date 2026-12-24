@@ -43,10 +43,10 @@
             "image": "shopify://shop_images/Hero_Section_Aura_Case_Image.webp",
             "mobile_focus": "center",
             "heading": "AURA Magnetic",
-            "subheading": "Add a little sparkle to your style with rhinestone phone cases",
+            "subheading": "Sleek, minimal, and made for everyday style.",
             "text_position": "left",
-            "button_label": "Start Exploring",
-            "link": "shopify://collections/all",
+            "button_label": "Shop Now",
+            "link": "shopify://products/aura-magnetic-case",
             "button_position": "left"
           }
         }
