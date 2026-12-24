@@ -649,6 +649,7 @@
     },
     "sale_popup": {
       "type": "sale-popup",
+      "custom_css": [],
       "settings": {
         "heading": "NEW YEAR SALE",
         "text": "FLAT 50% OFF on Every Cases",
