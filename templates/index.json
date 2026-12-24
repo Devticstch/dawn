@@ -28,13 +28,13 @@
         "slide_1": {
           "type": "slide",
           "settings": {
-            "image": "shopify://shop_images/Hero_Section_Aura_Case_Image.webp",
+            "video": "shopify://files/videos/Tech2C_Rhinestone_Hero_v2_1080p_web.mp4",
             "mobile_focus": "center",
-            "heading": "AURA Magnetic",
-            "subheading": "Sleek, minimal, and made for everyday style.",
+            "heading": "RhineStore",
+            "subheading": "",
             "text_position": "left",
             "button_label": "Shop Now",
-            "link": "shopify://products/aura-magnetic-case",
+            "link": "shopify://collections/rhinestone",
             "button_position": "left"
           }
         },
