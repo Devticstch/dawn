@@ -340,10 +340,10 @@
         "feature_style"
       ],
       "settings": {
-        "image": "shopify://shop_images/Web.webp",
+        "image": "shopify://shop_images/01_Hero.png",
         "eyebrow": "SPECIAL FEATURES",
-        "overlay_small": "Case",
-        "overlay_large": "Mode",
+        "overlay_small": "CASE",
+        "overlay_large": "MODE",
         "heading": "What Makes Tech2C Special",
         "secondary_image": "shopify://shop_images/Homepage_shop_all_seaction_Image.webp",
         "secondary_theme_image": "feature-cases-flatlay.jpg",
