@@ -659,6 +659,16 @@
         "button_link": "shopify://collections/blessed-friday",
         "delay": 3
       }
+    },
+    "custom_liquid_8BBUnd": {
+      "type": "custom-liquid",
+      "name": "t:sections.custom-liquid.presets.name",
+      "settings": {
+        "custom_liquid": "<script>\n(() => {\n  const POPUP_SELECTOR = '[id*=\"sale_popup\"], .sale-popup, [data-sale-popup]';\n  const COLORS = ['#d92b2b', '#16a34a', '#facc15', '#ffffff', '#8825e4'];\n  let wasVisible = false;\n  let scriptReady = false;\n\n  function loadConfetti(cb) {\n    if (window.confetti) return cb();\n    if (scriptReady) return;\n    scriptReady = true;\n    const s = document.createElement('script');\n    s.src = 'https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js';\n    s.onload = cb;\n    document.head.appendChild(s);\n  }\n\n  function burst() {\n    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;\n    loadConfetti(() => {\n      confetti({ particleCount: 70, spread: 75, origin: { y: 0.55 }, colors: COLORS });\n      setTimeout(() => {\n        confetti({ particleCount: 40, angle: 60, spread: 55, origin: { x: 0.15, y: 0.65 }, colors: COLORS });\n        confetti({ particleCount: 40, angle: 120, spread: 55, origin: { x: 0.85, y: 0.65 }, colors: COLORS });\n      }, 180);\n    });\n  }\n\n  const check = () => {\n    const el = document.querySelector(POPUP_SELECTOR);\n    if (!el) return;\n    const style = getComputedStyle(el);\n    const visible =\n      style.display !== 'none' &&\n      style.visibility !== 'hidden' &&\n      parseFloat(style.opacity || '1') > 0.1 &&\n      !el.hasAttribute('hidden');\n\n    if (visible && !wasVisible) {\n      wasVisible = true;\n      burst();\n    } else if (!visible) {\n      wasVisible = false;\n    }\n  };\n\n  new MutationObserver(check).observe(document.documentElement, {\n    attributes: true,\n    subtree: true,\n    attributeFilter: ['class', 'style', 'open', 'hidden']\n  });\n})();\n</script>",
+        "color_scheme": "",
+        "padding_top": 80,
+        "padding_bottom": 80
+      }
     }
   },
   "order": [
@@ -673,6 +683,7 @@
     "reviews_scatter",
     "reviews_highlight",
     "logo_list",
-    "sale_popup"
+    "sale_popup",
+    "custom_liquid_8BBUnd"
   ]
 }
