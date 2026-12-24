@@ -16,8 +16,6 @@
           "type": "slide",
           "settings": {
             "video": "shopify://files/videos/Tech2C_Rhinestone_Hero_v2_1080p_web.mp4",
-            "image": "shopify://shop_images/Hero_Image.webp",
-            "mobile_image": "shopify://shop_images/Hero_Section_Mobile_Version.jpg",
             "mobile_focus": "center",
             "heading": "",
             "subheading": "",
