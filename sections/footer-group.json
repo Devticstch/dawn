@@ -59,6 +59,8 @@
         "instagram_link": "https://www.instagram.com/tech2c_official/",
         "show_youtube": true,
         "youtube_link": "https://youtube.com/@tech2c_official?si=MzZ4VEap0dW7ni44",
+        "show_tiktok": true,
+        "tiktok_link": "https://www.tiktok.com/@tech2c_official",
         "show_payment": true,
         "enable_language_selector": true,
         "enable_country_selector": true,
