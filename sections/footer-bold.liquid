@@ -12,6 +12,7 @@
   assign facebook_url = section.settings.facebook_link | default: settings.social_facebook_link
   assign instagram_url = section.settings.instagram_link | default: settings.social_instagram_link
   assign youtube_url = section.settings.youtube_link | default: settings.social_youtube_link
+  assign tiktok_url = section.settings.tiktok_link | default: settings.social_tiktok_link
   unless section.settings.show_facebook
     assign facebook_url = ''
   endunless
@@ -21,8 +22,11 @@
   unless section.settings.show_youtube
     assign youtube_url = ''
   endunless
+  unless section.settings.show_tiktok
+    assign tiktok_url = ''
+  endunless
   assign social_links = false
-  if facebook_url != blank or instagram_url != blank or youtube_url != blank
+  if facebook_url != blank or instagram_url != blank or youtube_url != blank or tiktok_url != blank
     assign social_links = true
   endif
   assign logo = section.settings.brand_image
@@ -64,7 +68,7 @@
               <h2 class="cs-footer__heading">{{ section.settings.social_heading | escape }}</h2>
             {%- endif -%}
             {%- comment -%} Same markup and classes as snippets/social-icons, so the design and hover effects carry over {%- endcomment -%}
-            {%- assign networks = 'facebook,instagram,youtube' | split: ',' -%}
+            {%- assign networks = 'facebook,instagram,youtube,tiktok' | split: ',' -%}
             <ul class="list-unstyled list-social" role="list">
               {%- for network in networks -%}
                 {%- case network -%}
@@ -77,6 +81,9 @@
                   {%- when 'youtube' -%}
                     {%- assign social_url = youtube_url -%}
                     {%- assign social_label = 'general.social.links.youtube' | t -%}
+                  {%- when 'tiktok' -%}
+                    {%- assign social_url = tiktok_url -%}
+                    {%- assign social_label = 'general.social.links.tiktok' | t -%}
                 {%- endcase -%}
                 {%- if social_url == blank -%}{%- continue -%}{%- endif -%}
                 <li class="list-social__item">
@@ -432,6 +439,17 @@
       "type": "url",
       "id": "youtube_link",
       "label": "YouTube link"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_tiktok",
+      "label": "Show TikTok",
+      "default": true
+    },
+    {
+      "type": "url",
+      "id": "tiktok_link",
+      "label": "TikTok link"
     },
     {
       "type": "header",
