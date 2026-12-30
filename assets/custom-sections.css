@@ -1167,7 +1167,7 @@ a.category-panel__category-link:hover {
   display: none;
 }
 
-/* The product sits below the title row with clear space (it never overlaps the titles); isolation keeps the glow
+/* Phones and tablets: the product sits below the title row; isolation keeps the glow
    and the photo in their own stacking layer */
 .fpt__media {
   position: relative;
@@ -1182,13 +1182,14 @@ a.category-panel__category-link:hover {
   pointer-events: none;
 }
 
-/* A subtle #8825E4 glow behind the product only (never blended into the photo) */
+/* Reference: a blurred disc in the accent color behind the product (never blended into the photo) */
 .fpt__glow {
   position: absolute;
   z-index: 0;
-  inset: -10%;
+  inset: 24%;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(136, 37, 228, 0.18) 0%, rgba(136, 37, 228, 0.06) 40%, rgba(136, 37, 228, 0) 65%);
+  background: rgba(var(--fpt-accent-rgb, 136, 37, 228), 0.5);
+  filter: blur(clamp(4rem, 3.75vw, 7.2rem));
 }
 
 /* Drawn as-is above the glow; white photo backgrounds are keyed out by the section's SVG filter */
@@ -1369,7 +1370,7 @@ a.category-panel__category-link:hover {
   }
 
   .fpt__media {
-    max-width: 26rem;
+    max-width: 32rem;
     margin-inline: auto;
   }
 
@@ -1421,7 +1422,7 @@ a.category-panel__category-link:hover {
 @media screen and (min-width: 990px) {
   /* Reference: the title row starts 90px below the top of the product image (offset only, layout unchanged) */
   .fpt__titles {
-    position: relative;
+    z-index: 0;
     top: -1rem;
   }
 
@@ -1450,16 +1451,18 @@ a.category-panel__category-link:hover {
     grid-area: 1 / 1;
     margin-top: 0;
     padding: 3.3rem 7rem;
+    letter-spacing: -0.01em;
   }
 
-  /* Below the titles (no negative pull over them); at most 800px and short enough that the whole product stays on
-     screen in the sticky scroll scene */
+  /* Reference: a large product at the right, tucked over the title row. --fpt-size keeps the
+     whole product on screen; the negative margins trim the empty edges of the photo */
   .fpt__media {
     grid-area: 1 / 2;
-    justify-self: center;
-    max-width: min(80rem, calc(100vh - 28rem));
-    margin-top: 0;
-    translate: 0 -4rem;
+    --fpt-size: min(92rem, calc(100vh - 7rem), 52vw);
+    width: var(--fpt-size);
+    max-width: none;
+    margin: calc(var(--fpt-size) * -0.23) 0 calc(var(--fpt-size) * -0.13) auto;
+    translate: none;
   }
 
   .fpt__button {
@@ -1530,13 +1533,12 @@ a.category-panel__category-link:hover {
     background: transparent;
   }
 
-  /* Product change (owner's GIF reference), tied to the scroll direction: products still to come wait as a dot
-     at the left edge ('future'), products already shown as a dot at the right edge ('past'). Scrolling down,
-     the next product grows from the left into the centre while the current one shrinks away to the right;
-     scrolling up reverses it. Slow-fast-slow, 0.8s; the outgoing image fades out while it shrinks (and the incoming one
-     in), so no shrunken image lingers at the edge before the panel hides */
+  /* Product change, tied to the scroll direction: scrolling down, the next product rises from below
+     ('future') and turns to face front while the current one lifts and turns away ('past'); scrolling up reverses it.
+     At rest the product floats 14px up and down */
   .fpt__inner.is-scene .fpt__image {
-    transition: transform 0.8s cubic-bezier(0.7, 0, 0.3, 1), opacity 0.5s ease;
+    transition: transform 1s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+    animation: fpt-float 5s ease-in-out infinite alternate;
   }
 
   .fpt__inner.is-scene .fpt__panel:not([data-state='active']) .fpt__image {
@@ -1544,11 +1546,11 @@ a.category-panel__category-link:hover {
   }
 
   .fpt__inner.is-scene .fpt__panel[data-state='future'] .fpt__image {
-    transform: translateX(-50%) scale(0.04);
+    transform: perspective(160rem) translateY(45%) rotateY(-60deg) rotate(10deg) scale(0.7);
   }
 
   .fpt__inner.is-scene .fpt__panel[data-state='past'] .fpt__image {
-    transform: translateX(50%) scale(0.04);
+    transform: perspective(160rem) translateY(-45%) rotateY(60deg) rotate(-10deg) scale(0.7);
   }
 
   .fpt__inner.is-scene .fpt__atom {
@@ -1567,22 +1569,24 @@ a.category-panel__category-link:hover {
   }
 }
 
-/* Tabs and swipe (tablets; phones use the slider): the newly shown product grows in from a dot at the left edge as well */
+/* Tabs and swipe (tablets; phones use the slider): the newly shown product turns in from below as well */
 @media screen and (min-width: 750px) and (max-width: 991px) and (prefers-reduced-motion: no-preference) {
   .fpt__panel:not([hidden]) .fpt__image {
-    animation: fpt-slide-in 0.8s cubic-bezier(0.7, 0, 0.3, 1) both;
+    animation: fpt-slide-in 1s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 }
 
 @keyframes fpt-slide-in {
   from {
-    transform: translateX(-50%) scale(0.04);
+    transform: perspective(160rem) translateY(30%) rotateY(-60deg) scale(0.7);
   }
 
   to {
     transform: none;
   }
 }
+
+@keyframes fpt-float { to { translate: 0 -1.4rem; } }
 
 /* ---------- Product bundle ---------- */
 /* Shared .bs-card cards plus a bundle box; sizes follow the reference design (DESIGN-SYSTEM.md 5.1) */
