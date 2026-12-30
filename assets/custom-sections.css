@@ -3251,13 +3251,13 @@ main[data-template='index'] .perks__grid {
   display: flex;
   flex-wrap: wrap;
   justify-content: flex-start;
-  gap: 1.2rem;
-  margin: 0;
+  gap: 0.4rem;
+  margin: 0 0 0 -0.8rem;
   padding: 0;
   list-style: none;
 }
 
-/* 44px outlined circles in faint white with white 18px icons; on hover they fill with the brand purple-to-cyan blend
+/* Solid white 29px icons, no ring, in 44px tap areas; on hover they fill with the brand purple-to-cyan blend
    (as the filled buttons) and lift 2px with a soft purple glow. Cyan focus ring for keyboard users */
 .cs-footer__social .list-social__link {
   display: flex;
@@ -3266,15 +3266,14 @@ main[data-template='index'] .perks__grid {
   width: 4.4rem;
   height: 4.4rem;
   padding: 0;
-  border: 0.1rem solid rgba(255, 255, 255, 0.2);
+  border: 0;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.06);
+  background: none;
   color: #fff;
-  transition: border-color 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+  transition: background-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
 }
 
 .cs-footer__social .list-social__link:hover {
-  border-color: transparent;
   background: linear-gradient(135deg, var(--t2c-purple) 0%, color-mix(in srgb, var(--t2c-purple) 73%, var(--t2c-cyan)) 100%);
   box-shadow: 0 0.6rem 1.6rem rgba(var(--t2c-purple-rgb), 0.35);
   transform: translateY(-0.2rem);
@@ -3287,8 +3286,8 @@ main[data-template='index'] .perks__grid {
 
 .cs-footer__social .svg-wrapper,
 .cs-footer__social .svg-wrapper svg {
-  width: 1.8rem;
-  height: 1.8rem;
+  width: 3.6rem;
+  height: 3.6rem;
 }
 
 @media (prefers-reduced-motion: reduce) {
