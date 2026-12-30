@@ -293,7 +293,7 @@
     "featured_best": {
       "type": "best-sellers",
       "settings": {
-        "title": "BLESSED FRIDAY SALE",
+        "title": "Best Sellers",
         "collection": "all",
         "products_to_show": 6,
         "show_swatches": true,
