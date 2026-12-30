@@ -414,8 +414,8 @@
         "type_label": "",
         "weight_label": "",
         "title_font": "instrument_sans_n6",
-        "background": "#f6f6f6",
-        "box_background": "#ffffff",
+        "background": "#FFFFFF",
+        "box_background": "#F6F6F6",
         "accent_color": "#8825e4",
         "padding_top": 80,
         "padding_bottom": 0
