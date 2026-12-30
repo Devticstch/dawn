@@ -1458,10 +1458,10 @@ a.category-panel__category-link:hover {
      whole product on screen; the negative margins trim the empty edges of the photo */
   .fpt__media {
     grid-area: 1 / 2;
-    --fpt-size: min(92rem, calc(100vh - 7rem), 52vw);
+    --fpt-size: min(92rem, calc(100vh - 7rem), 60vw);
     width: var(--fpt-size);
     max-width: none;
-    margin: calc(var(--fpt-size) * -0.23) 0 calc(var(--fpt-size) * -0.13) auto;
+    margin: calc(var(--fpt-size) * -0.23) calc(var(--fpt-size) * -0.05) calc(var(--fpt-size) * -0.13) auto;
     translate: none;
   }
 
